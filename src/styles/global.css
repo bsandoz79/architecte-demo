@@ -1,0 +1,392 @@
+/*
+  Feuille de style du site, en couches (@layer) : réinitialisation, jetons, base, mise en page, composants, utilitaires.
+  CSS natif moderne : imbrication, couleurs oklch, requêtes de conteneur, :has(), animations liées au défilement,
+  transitions entre pages (@view-transition), propriétés logiques.
+*/
+@layer reset, jetons, base, mise-en-page, composants, utilitaires;
+
+@layer reset {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+  * {
+    margin: 0;
+  }
+  html {
+    -webkit-text-size-adjust: none;
+    text-size-adjust: none;
+    interpolate-size: allow-keywords;
+  }
+  body {
+    min-block-size: 100dvh;
+  }
+  img,
+  picture,
+  svg,
+  video {
+    display: block;
+    max-inline-size: 100%;
+  }
+  input,
+  button,
+  textarea,
+  select {
+    font: inherit;
+    color: inherit;
+  }
+  p,
+  h1,
+  h2,
+  h3,
+  h4 {
+    overflow-wrap: break-word;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer jetons {
+  :root {
+    color-scheme: light;
+
+    /* Palette : blanc marbre chaud, pierre, encre et une touche de bronze. */
+    --blanc: oklch(98.8% 0.003 85);
+    --marbre: oklch(96.6% 0.005 85);
+    --pierre: oklch(92% 0.008 80);
+    --trait: oklch(85% 0.01 80);
+    --gris: oklch(50% 0.012 70);
+    --encre: oklch(21% 0.012 60);
+    --bronze: oklch(58% 0.075 68);
+    --bronze-clair: oklch(80% 0.05 75);
+
+    --police-titre: 'Cormorant Garamond', 'Times New Roman', serif;
+    --police-texte: 'Manrope Variable', system-ui, sans-serif;
+
+    /* Échelle typographique fluide. */
+    --t-0: clamp(0.8rem, 0.77rem + 0.12vw, 0.88rem);
+    --t-1: clamp(1rem, 0.96rem + 0.2vw, 1.13rem);
+    --t-2: clamp(1.25rem, 1.15rem + 0.5vw, 1.6rem);
+    --t-3: clamp(1.75rem, 1.5rem + 1.25vw, 2.6rem);
+    --t-4: clamp(2.4rem, 1.8rem + 3vw, 4.6rem);
+    --t-5: clamp(3rem, 2rem + 5.4vw, 7.4rem);
+
+    --gouttiere: clamp(1rem, 0.5rem + 3vw, 3.5rem);
+    --largeur: 82rem;
+    --espace-section: clamp(4.5rem, 3rem + 7vw, 10rem);
+    --duree: 0.6s;
+    --courbe: cubic-bezier(0.22, 1, 0.36, 1);
+  }
+}
+
+@layer base {
+  @view-transition {
+    navigation: auto;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-block-start: 6rem;
+  }
+
+  body {
+    background: var(--blanc);
+    color: var(--encre);
+    font-family: var(--police-texte);
+    font-size: var(--t-1);
+    font-weight: 400;
+    line-height: 1.7;
+    font-feature-settings: 'ss01';
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--police-titre);
+    font-weight: 400;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
+
+  a {
+    color: inherit;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.3em;
+    transition: color 0.3s;
+
+    &:hover {
+      color: var(--bronze);
+    }
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--bronze);
+    outline-offset: 4px;
+  }
+
+  ::selection {
+    background: var(--bronze-clair);
+    color: var(--encre);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+    @view-transition {
+      navigation: none;
+    }
+  }
+}
+
+@layer mise-en-page {
+  .conteneur {
+    inline-size: min(100% - 2 * var(--gouttiere), var(--largeur));
+    margin-inline: auto;
+  }
+
+  .section {
+    padding-block: var(--espace-section);
+  }
+
+  .section-marbre {
+    background: var(--marbre);
+    border-block: 1px solid var(--pierre);
+  }
+
+  /* Grille d'architecte en fond : un quadrillage très léger. */
+  .trame {
+    background-image:
+      linear-gradient(to right, oklch(from var(--trait) l c h / 0.35) 1px, transparent 1px),
+      linear-gradient(to bottom, oklch(from var(--trait) l c h / 0.35) 1px, transparent 1px);
+    background-size: 6rem 6rem;
+    background-position: center top;
+  }
+
+  .deux-colonnes {
+    display: grid;
+    gap: clamp(2rem, 1rem + 4vw, 6rem);
+
+    @media (width >= 56rem) {
+      grid-template-columns: 5fr 7fr;
+      align-items: start;
+    }
+  }
+}
+
+@layer composants {
+  /* Petit titre en capitales espacées, précédé d'un trait. */
+  .surtitre {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-size: var(--t-0);
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--gris);
+
+    &::before {
+      content: '';
+      inline-size: 2.5rem;
+      block-size: 1px;
+      background: var(--bronze);
+    }
+  }
+
+  .titre-section {
+    font-size: var(--t-4);
+    margin-block: 1.2rem 1.6rem;
+
+    & em {
+      font-style: italic;
+      color: var(--bronze);
+    }
+  }
+
+  .chapo {
+    font-size: var(--t-2);
+    font-family: var(--police-titre);
+    line-height: 1.45;
+    color: var(--encre);
+    max-inline-size: 38ch;
+  }
+
+  .texte {
+    max-inline-size: 62ch;
+    color: oklch(from var(--encre) calc(l + 0.12) c h);
+
+    & > * + * {
+      margin-block-start: 1.2em;
+    }
+  }
+
+  .bouton {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.05rem 1.9rem;
+    border: 1px solid var(--encre);
+    background: var(--encre);
+    color: var(--blanc);
+    font-size: var(--t-0);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      background 0.35s var(--courbe),
+      color 0.35s var(--courbe);
+
+    &::after {
+      content: '';
+      inline-size: 1.6rem;
+      block-size: 1px;
+      background: currentColor;
+      transition: inline-size 0.35s var(--courbe);
+    }
+
+    &:hover {
+      background: transparent;
+      color: var(--encre);
+
+      &::after {
+        inline-size: 2.6rem;
+      }
+    }
+
+    &.bouton-clair {
+      background: transparent;
+      color: var(--encre);
+
+      &:hover {
+        background: var(--encre);
+        color: var(--blanc);
+      }
+    }
+  }
+
+  .lien-fleche {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    font-size: var(--t-0);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    text-decoration: none;
+
+    &::after {
+      content: '';
+      inline-size: 2rem;
+      block-size: 1px;
+      background: currentColor;
+      transition: inline-size 0.35s var(--courbe);
+    }
+
+    &:hover::after {
+      inline-size: 3.2rem;
+    }
+  }
+
+  /* Image d'en-tête de page intérieure. */
+  .entete-page {
+    padding-block: clamp(3rem, 2rem + 5vw, 7rem) clamp(2rem, 1rem + 3vw, 4rem);
+
+    & h1 {
+      font-size: var(--t-5);
+      margin-block: 1.2rem 1.5rem;
+
+      & em {
+        font-style: italic;
+        color: var(--bronze);
+      }
+    }
+  }
+
+  .liste-numerotee {
+    list-style: none;
+    padding: 0;
+    counter-reset: etape;
+    display: grid;
+    border-block-start: 1px solid var(--trait);
+
+    & > li {
+      counter-increment: etape;
+      display: grid;
+      gap: 0.4rem 2rem;
+      padding-block: 2rem;
+      border-block-end: 1px solid var(--trait);
+
+      @media (width >= 48rem) {
+        grid-template-columns: 6rem 16rem 1fr;
+        align-items: baseline;
+      }
+
+      &::before {
+        content: counter(etape, decimal-leading-zero);
+        font-family: var(--police-titre);
+        font-size: var(--t-3);
+        color: var(--bronze);
+        line-height: 1;
+      }
+
+      & h3 {
+        font-size: var(--t-2);
+      }
+
+      & p {
+        color: var(--gris);
+        max-inline-size: 60ch;
+      }
+    }
+  }
+}
+
+@layer utilitaires {
+  .visuellement-cache {
+    position: absolute !important;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Apparition au défilement, en CSS seul, là où le navigateur la gère. */
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: view()) {
+      .apparait {
+        animation: apparition linear both;
+        animation-timeline: view();
+        animation-range: entry 0% entry 45%;
+      }
+    }
+  }
+
+  @keyframes apparition {
+    from {
+      opacity: 0;
+      translate: 0 2.5rem;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+}

@@ -1,0 +1,145 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import CarteProjet from '../../components/CarteProjet.astro';
+import Formes from '../../components/Formes.astro';
+
+const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
+// Filtres : une case radio par catégorie présente ; le tri se fait en CSS avec :has(), sans JavaScript.
+const filtres = [
+  { id: 'tous', texte: 'Tous' },
+  { id: 'residentiel', texte: 'Résidentiel' },
+  { id: 'logement', texte: 'Logement' },
+  { id: 'tertiaire', texte: 'Tertiaire' },
+  { id: 'culture', texte: 'Culture' },
+  { id: 'equipement', texte: 'Équipement public' },
+  { id: 'patrimoine', texte: 'Patrimoine' },
+];
+---
+
+<Base titre="Projets" description="Les projets de l'agence fictive Baptiste Sandoz Architecture : maisons, logements, bureaux, culture et patrimoine.">
+  <section class="entete-page trame">
+    <div class="conteneur entete-grille">
+      <div>
+        <p class="surtitre">Projets</p>
+        <h1>Bâtir <em>avec</em> le lieu.</h1>
+        <p class="chapo">Huit projets imaginaires, livrés, en chantier ou en concours, de la maison individuelle à l'équipement public.</p>
+      </div>
+      <Formes variante="plan" class="entete-formes" />
+    </div>
+  </section>
+
+  <section class="section page-projets">
+    <div class="conteneur">
+      <fieldset class="filtres">
+        <legend class="visuellement-cache">Filtrer les projets par catégorie</legend>
+        {
+          filtres.map((f, i) => (
+            <label>
+              <input type="radio" name="categorie" id={`f-${f.id}`} value={f.id} checked={i === 0} />
+              <span>{f.texte}</span>
+            </label>
+          ))
+        }
+      </fieldset>
+
+      <div class="grille">
+        {projets.map((p, i) => <CarteProjet projet={p} priorite={i < 2} />)}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .entete-grille {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+
+    @media (width >= 56rem) {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+
+  .entete-grille :global(.entete-formes) {
+    max-inline-size: 22rem;
+    justify-self: end;
+  }
+
+  .filtres {
+    border: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-block-end: 3.5rem;
+
+    & label {
+      cursor: pointer;
+    }
+
+    & input {
+      position: absolute;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    & span {
+      display: inline-block;
+      padding: 0.6rem 1.2rem;
+      border: 1px solid var(--trait);
+      font-size: var(--t-0);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      transition:
+        background 0.3s,
+        color 0.3s,
+        border-color 0.3s;
+    }
+
+    & label:hover span {
+      border-color: var(--encre);
+    }
+
+    & input:checked + span {
+      background: var(--encre);
+      border-color: var(--encre);
+      color: var(--blanc);
+    }
+
+    & input:focus-visible + span {
+      outline: 2px solid var(--bronze);
+      outline-offset: 3px;
+    }
+  }
+
+  .grille {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: clamp(2rem, 1rem + 2.5vw, 3.5rem) clamp(1.5rem, 1rem + 2vw, 3rem);
+  }
+
+  /* Filtrage par :has() : on masque les cartes d'une autre catégorie que celle cochée. */
+  .page-projets:has(#f-residentiel:checked) :global(.carte:not([data-categorie='Résidentiel'])),
+  .page-projets:has(#f-logement:checked) :global(.carte:not([data-categorie='Logement'])),
+  .page-projets:has(#f-tertiaire:checked) :global(.carte:not([data-categorie='Tertiaire'])),
+  .page-projets:has(#f-culture:checked) :global(.carte:not([data-categorie='Culture'])),
+  .page-projets:has(#f-equipement:checked) :global(.carte:not([data-categorie='Équipement public'])),
+  .page-projets:has(#f-patrimoine:checked) :global(.carte:not([data-categorie='Patrimoine'])) {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .grille :global(.carte) {
+      animation: arrivee 0.6s var(--courbe) both;
+    }
+  }
+
+  @keyframes arrivee {
+    from {
+      opacity: 0;
+      translate: 0 1rem;
+    }
+  }
+</style>

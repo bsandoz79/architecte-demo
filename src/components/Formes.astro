@@ -1,0 +1,92 @@
+---
+/**
+ * Composition géométrique décorative (cercle, carré, triangle, arcs), dessinée au trait comme une épure.
+ * Trois variantes pour varier d'une page à l'autre. Purement décorative : masquée aux lecteurs d'écran.
+ */
+interface Props {
+  variante?: 'epure' | 'arc' | 'plan';
+  class?: string;
+}
+const { variante = 'epure', class: classe } = Astro.props;
+---
+
+<svg class:list={['formes', `formes-${variante}`, classe]} viewBox="0 0 600 600" aria-hidden="true" focusable="false">
+  {
+    variante === 'epure' && (
+      <g fill="none" stroke="currentColor" stroke-width="1">
+        <g class="tourne">
+          <rect x="150" y="150" width="300" height="300" transform="rotate(45 300 300)" />
+        </g>
+        <circle cx="300" cy="300" r="212" />
+        <circle cx="300" cy="300" r="150" stroke-dasharray="2 8" />
+        <path d="M88 512 L300 88 L512 512 Z" />
+        <line x1="40" y1="300" x2="560" y2="300" />
+        <line x1="300" y1="40" x2="300" y2="560" />
+        <circle cx="300" cy="300" r="9" class="plein" stroke="none" />
+        <circle cx="512" cy="512" r="5" class="plein" stroke="none" />
+      </g>
+    )
+  }
+  {
+    variante === 'arc' && (
+      <g fill="none" stroke="currentColor" stroke-width="1">
+        <path d="M60 540 A240 240 0 0 1 540 540" />
+        <path d="M120 540 A180 180 0 0 1 480 540" />
+        <path d="M180 540 A120 120 0 0 1 420 540" />
+        <line x1="40" y1="540" x2="560" y2="540" />
+        <g class="tourne">
+          <rect x="240" y="120" width="120" height="120" />
+          <circle cx="300" cy="180" r="60" />
+        </g>
+        <circle cx="300" cy="540" r="7" class="plein" stroke="none" />
+      </g>
+    )
+  }
+  {
+    variante === 'plan' && (
+      <g fill="none" stroke="currentColor" stroke-width="1">
+        <rect x="60" y="60" width="480" height="480" />
+        <rect x="60" y="60" width="297" height="297" />
+        <rect x="357" y="60" width="183" height="183" />
+        <path d="M60 357 A297 297 0 0 0 357 60" />
+        <path d="M357 243 A183 183 0 0 1 540 60" class="tourne-lent" />
+        <line x1="60" y1="540" x2="540" y2="60" stroke-dasharray="3 9" />
+        <circle cx="357" cy="357" r="6" class="plein" stroke="none" />
+      </g>
+    )
+  }
+</svg>
+
+<style>
+  .formes {
+    color: oklch(from var(--encre) l c h / 0.42);
+    inline-size: 100%;
+    block-size: auto;
+
+    & .plein {
+      fill: var(--bronze);
+    }
+
+    & .tourne {
+      transform-box: view-box;
+      transform-origin: 50% 50%;
+    }
+  }
+
+  .formes-arc .tourne {
+    transform-origin: 300px 180px;
+    transform-box: view-box;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .formes .tourne {
+      animation: rotation 60s linear infinite;
+    }
+  }
+
+  @keyframes rotation {
+    to {
+      rotate: 360deg;
+    }
+  }
+</style>

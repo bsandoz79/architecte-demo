@@ -1,0 +1,233 @@
+---
+import Monogramme from './Monogramme.astro';
+
+const liens = [
+  { href: '/projets', texte: 'Projets' },
+  { href: '/agence', texte: 'Agence' },
+  { href: '/expertises', texte: 'Expertises' },
+  { href: '/contact', texte: 'Contact' },
+];
+const chemin = Astro.url.pathname.replace(/\.html$/, '');
+const actif = (href: string) => chemin === href || chemin.startsWith(`${href}/`);
+---
+
+<header class="entete">
+  <div class="conteneur barre">
+    <a class="marque" href="/" aria-label="Baptiste Sandoz Architecture, accueil">
+      <Monogramme />
+      <span class="nom">
+        <span class="nom-principal">Baptiste Sandoz</span>
+        <span class="nom-secondaire">Architecture · Paris</span>
+      </span>
+    </a>
+
+    <!-- Menu : API Popover native sur téléphone, barre de liens sur grand écran. -->
+    <button class="ouvrir-menu" type="button" popovertarget="menu-principal" aria-label="Ouvrir le menu">
+      <span></span><span></span>
+    </button>
+
+    <nav id="menu-principal" class="menu" popover aria-label="Navigation principale">
+      <button class="fermer-menu" type="button" popovertarget="menu-principal" popovertargetaction="hide" aria-label="Fermer le menu">
+        Fermer
+      </button>
+      <ul>
+        {
+          liens.map((l) => (
+            <li>
+              <a href={l.href} aria-current={actif(l.href) ? 'page' : undefined}>
+                {l.texte}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .entete {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 10;
+    background: oklch(from var(--blanc) l c h / 0.86);
+    backdrop-filter: blur(14px) saturate(1.2);
+    border-block-end: 1px solid var(--pierre);
+  }
+
+  .barre {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    block-size: 5.2rem;
+  }
+
+  .marque {
+    display: flex;
+    align-items: center;
+    gap: 0.95rem;
+    text-decoration: none;
+    color: var(--encre);
+  }
+
+  .nom {
+    display: grid;
+    line-height: 1.15;
+  }
+
+  .nom-principal {
+    font-family: var(--police-titre);
+    font-size: 1.45rem;
+    letter-spacing: 0.02em;
+  }
+
+  .nom-secondaire {
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+
+  .ouvrir-menu {
+    display: grid;
+    gap: 7px;
+    padding: 0.8rem 0.4rem;
+    background: none;
+    border: 0;
+    cursor: pointer;
+
+    & span {
+      display: block;
+      inline-size: 1.9rem;
+      block-size: 1px;
+      background: var(--encre);
+    }
+
+    & span:last-child {
+      inline-size: 1.2rem;
+      justify-self: end;
+    }
+  }
+
+  /* Téléphone : le menu s'ouvre en plein écran par-dessus la page (couche supérieure du navigateur). */
+  .menu {
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100dvh;
+    max-inline-size: none;
+    max-block-size: none;
+    border: 0;
+    padding: 2rem var(--gouttiere);
+    background: var(--blanc);
+    color: var(--encre);
+
+    &:popover-open {
+      display: grid;
+      align-content: center;
+    }
+
+    & ul {
+      list-style: none;
+      padding: 0;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    & a {
+      font-family: var(--police-titre);
+      font-size: var(--t-4);
+      text-decoration: none;
+
+      &[aria-current='page'] {
+        font-style: italic;
+        color: var(--bronze);
+      }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      transition:
+        opacity 0.4s var(--courbe),
+        translate 0.4s var(--courbe),
+        display 0.4s allow-discrete,
+        overlay 0.4s allow-discrete;
+      opacity: 0;
+      translate: 0 -1rem;
+
+      &:popover-open {
+        opacity: 1;
+        translate: 0 0;
+
+        @starting-style {
+          opacity: 0;
+          translate: 0 -1rem;
+        }
+      }
+    }
+  }
+
+  .fermer-menu {
+    position: absolute;
+    inset-block-start: 1.8rem;
+    inset-inline-end: var(--gouttiere);
+    background: none;
+    border: 0;
+    font-size: var(--t-0);
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  /* Grand écran : barre de liens classique, le menu n'est plus un popover affiché à la demande. */
+  @media (width >= 56rem) {
+    .ouvrir-menu,
+    .fermer-menu {
+      display: none;
+    }
+
+    .menu {
+      all: unset;
+      display: block;
+      opacity: 1;
+      translate: none;
+
+      & ul {
+        display: flex;
+        gap: 2.6rem;
+      }
+
+      & a {
+        position: relative;
+        font-family: var(--police-texte);
+        font-size: var(--t-0);
+        font-weight: 600;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+
+        &::after {
+          content: '';
+          position: absolute;
+          inset-inline: 0;
+          inset-block-end: -0.5rem;
+          block-size: 1px;
+          background: var(--bronze);
+          scale: 0 1;
+          transform-origin: left;
+          transition: scale 0.4s var(--courbe);
+        }
+
+        &:hover::after,
+        &[aria-current='page']::after {
+          scale: 1 1;
+        }
+
+        &[aria-current='page'] {
+          font-style: normal;
+          color: var(--encre);
+        }
+      }
+    }
+  }
+</style>

@@ -1,0 +1,390 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import CarteProjet from '../components/CarteProjet.astro';
+import Formes from '../components/Formes.astro';
+import { expertises, demarche } from '../data/agence';
+import courbes from '../assets/photos/courbes-blanches.jpg';
+import marbre from '../assets/photos/marbre-veines.jpg';
+
+const vedettes = (await getCollection('projets', (p) => p.data.vedette)).sort((a, b) => a.data.ordre - b.data.ordre);
+---
+
+<Base titre="Accueil" description="Baptiste Sandoz Architecture, agence d'architecture fictive à Paris : maisons, équipements culturels, bureaux et patrimoine. Site de démonstration.">
+  <!-- Ouverture -->
+  <section class="ouverture trame">
+    <div class="conteneur ouverture-grille">
+      <div class="ouverture-texte">
+        <p class="surtitre">Agence d'architecture · Paris</p>
+        <h1>L'architecture comme une <em>matière</em>.</h1>
+        <p class="chapo">
+          Nous dessinons des lieux précis, lumineux et durables, où chaque ligne a une raison d'être et chaque matériau une
+          vérité.
+        </p>
+        <div class="actions">
+          <a class="bouton" href="/projets">Voir les projets</a>
+          <a class="bouton bouton-clair" href="/contact">Parler d'un projet</a>
+        </div>
+      </div>
+
+      <div class="ouverture-visuel">
+        <Image
+          src={courbes}
+          alt="Lames blanches courbes qui s'enroulent, en noir et blanc."
+          layout="full-width"
+          widths={[640, 960, 1280, 1800]}
+          sizes="(width >= 56rem) 50vw, 100vw"
+          priority
+        />
+        <Formes variante="epure" class="ouverture-formes" />
+        <p class="legende-photo">Photo d'illustration</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Manifeste -->
+  <section class="section">
+    <div class="conteneur deux-colonnes">
+      <div class="apparait">
+        <p class="surtitre">Manifeste</p>
+        <h2 class="titre-section">Construire <em>moins</em>, construire <em>juste</em>.</h2>
+      </div>
+      <div class="apparait">
+        <div class="texte">
+          <p>
+            Fondée à Paris, l'agence conçoit des bâtiments qui tiennent dans le temps. Nous partons toujours du lieu : sa
+            lumière, son sol, son histoire. Puis nous retirons tout ce qui n'est pas nécessaire.
+          </p>
+          <p>
+            Cette exigence de simplicité se retrouve dans nos matériaux, pierre, béton blanc, chaux, bois, choisis pour leur
+            tenue et leur manière de vieillir. Elle se retrouve aussi dans notre façon de travailler : un interlocuteur unique,
+            des décisions expliquées, un chantier suivi jusqu'à la dernière poignée de porte.
+          </p>
+        </div>
+        <dl class="chiffres">
+          <div><dt>Années d'exercice</dt><dd>18</dd></div>
+          <div><dt>Projets livrés</dt><dd>64</dd></div>
+          <div><dt>Prix et distinctions</dt><dd>9</dd></div>
+        </dl>
+        <p class="note">Chiffres fictifs, pour la démonstration.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projets à la une -->
+  <section class="section section-marbre">
+    <div class="conteneur">
+      <div class="entete-section">
+        <div>
+          <p class="surtitre">Projets choisis</p>
+          <h2 class="titre-section">Trois manières de <em>tenir la lumière</em>.</h2>
+        </div>
+        <a class="lien-fleche" href="/projets">Tous les projets</a>
+      </div>
+
+      <div class="vedettes">
+        {vedettes.map((p, i) => <div class="apparait"><CarteProjet projet={p} grande={i === 0} /></div>)}
+      </div>
+    </div>
+  </section>
+
+  <!-- Citation sur marbre -->
+  <section class="bande-marbre">
+    <Image src={marbre} alt="" layout="full-width" widths={[800, 1400, 2000]} sizes="100vw" class="bande-fond" />
+    <figure class="conteneur citation apparait">
+      <blockquote>
+        <p>« Un bon bâtiment ne se remarque pas d'abord. Il se ressent : dans la lumière, le silence, la justesse d'un seuil. »</p>
+      </blockquote>
+      <figcaption>Baptiste Sandoz, architecte (personnage fictif)</figcaption>
+    </figure>
+  </section>
+
+  <!-- Expertises -->
+  <section class="section">
+    <div class="conteneur">
+      <p class="surtitre">Expertises</p>
+      <h2 class="titre-section">Du plan de masse <em>au détail</em>.</h2>
+      <ul class="expertises">
+        {
+          expertises.map((e) => (
+            <li class="apparait">
+              <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                <path d={e.trace} fill="none" stroke="currentColor" stroke-width="1.2" />
+              </svg>
+              <h3>{e.titre}</h3>
+              <p>{e.resume}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <a class="lien-fleche" href="/expertises">Découvrir nos expertises</a>
+    </div>
+  </section>
+
+  <!-- Démarche -->
+  <section class="section section-marbre trame">
+    <div class="conteneur">
+      <p class="surtitre">Démarche</p>
+      <h2 class="titre-section">Cinq temps, <em>un seul fil</em>.</h2>
+      <ol class="liste-numerotee">
+        {
+          demarche.map((d) => (
+            <li class="apparait">
+              <h3>{d.titre}</h3>
+              <p>{d.texte}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Appel au contact -->
+  <section class="section appel">
+    <div class="conteneur appel-grille">
+      <div>
+        <p class="surtitre">Un projet ?</p>
+        <h2 class="titre-section">Commençons par <em>le lieu</em>.</h2>
+        <p class="chapo">Une maison, une réhabilitation, un équipement : racontez-nous ce que vous imaginez.</p>
+        <a class="bouton" href="/contact">Prendre contact</a>
+      </div>
+      <Formes variante="arc" class="appel-formes" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .ouverture {
+    padding-block: clamp(3rem, 2rem + 4vw, 6rem);
+    overflow: clip;
+  }
+
+  .ouverture-grille {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+
+    @media (width >= 56rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .ouverture-texte {
+    & h1 {
+      font-size: var(--t-5);
+      font-weight: 300;
+      margin-block: 1.4rem 1.8rem;
+
+      & em {
+        font-style: italic;
+        color: var(--bronze);
+      }
+    }
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-block-start: 2.4rem;
+  }
+
+  .ouverture-visuel {
+    position: relative;
+    aspect-ratio: 4 / 5;
+
+    & :global(img) {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      clip-path: polygon(0 0, 100% 0, 100% 86%, 86% 100%, 0 100%);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      & :global(img) {
+        animation: devoile 1.6s var(--courbe) both;
+      }
+    }
+  }
+
+  @keyframes devoile {
+    from {
+      clip-path: polygon(0 0, 0 0, 0 100%, 0 100%, 0 100%);
+    }
+  }
+
+  .ouverture-visuel :global(.ouverture-formes) {
+    position: absolute;
+    inline-size: 62%;
+    inset-inline-start: -18%;
+    inset-block-end: -10%;
+    color: oklch(from var(--encre) l c h / 0.55);
+    pointer-events: none;
+  }
+
+  .legende-photo {
+    position: absolute;
+    inset-block-end: 1rem;
+    inset-inline-end: 0;
+    translate: 0 100%;
+    padding-block-start: 0.8rem;
+    font-size: var(--t-0);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+
+  .chiffres {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-block-start: 3rem;
+    padding-block-start: 2rem;
+    border-block-start: 1px solid var(--trait);
+
+    & div {
+      display: flex;
+      flex-direction: column-reverse;
+      gap: 0.4rem;
+    }
+
+    & dd {
+      font-family: var(--police-titre);
+      font-size: var(--t-4);
+      line-height: 1;
+    }
+
+    & dt {
+      font-size: var(--t-0);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gris);
+    }
+  }
+
+  .note {
+    margin-block-start: 1rem;
+    font-size: var(--t-0);
+    color: var(--gris);
+    font-style: italic;
+  }
+
+  .entete-section {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 1.5rem;
+    margin-block-end: 3rem;
+  }
+
+  .vedettes {
+    display: grid;
+    gap: clamp(2rem, 1rem + 3vw, 4rem);
+
+    @media (width >= 56rem) {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+
+      & > :first-child {
+        grid-row: span 2;
+      }
+    }
+  }
+
+  .bande-marbre {
+    position: relative;
+    isolation: isolate;
+    padding-block: clamp(6rem, 4rem + 8vw, 12rem);
+    overflow: clip;
+
+    & :global(.bande-fond) {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      z-index: -1;
+      opacity: 0.55;
+    }
+
+    &::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(90deg, oklch(from var(--blanc) l c h / 0.92), oklch(from var(--blanc) l c h / 0.4));
+    }
+  }
+
+  .citation {
+    max-inline-size: 60rem;
+
+    & blockquote p {
+      font-family: var(--police-titre);
+      font-size: var(--t-4);
+      font-weight: 300;
+      line-height: 1.15;
+      font-style: italic;
+    }
+
+    & figcaption {
+      margin-block-start: 2rem;
+      font-size: var(--t-0);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--gris);
+    }
+  }
+
+  .expertises {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 1px;
+    margin-block: 3rem;
+    background: var(--trait);
+    border: 1px solid var(--trait);
+
+    & li {
+      background: var(--blanc);
+      padding: 2.4rem 2rem;
+      transition: background 0.4s;
+
+      &:hover {
+        background: var(--marbre);
+      }
+    }
+
+    & svg {
+      inline-size: 3.4rem;
+      color: var(--bronze);
+      margin-block-end: 1.6rem;
+    }
+
+    & h3 {
+      font-size: var(--t-2);
+      margin-block-end: 0.8rem;
+    }
+
+    & p {
+      color: var(--gris);
+      font-size: 0.98rem;
+    }
+  }
+
+  .appel-grille {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+
+    @media (width >= 56rem) {
+      grid-template-columns: 3fr 2fr;
+    }
+
+    & .chapo {
+      margin-block-end: 2.4rem;
+    }
+  }
+</style>

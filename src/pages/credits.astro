@@ -1,0 +1,78 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '../layouts/Base.astro';
+import credits from '../data/credits.json';
+
+// Toutes les photos du dossier, pour afficher une vignette à côté de chaque crédit.
+const photos = import.meta.glob<{ default: ImageMetadata }>('../assets/photos/*.jpg', { eager: true });
+const vignette = (fichier: string) => photos[`../assets/photos/${fichier}`]?.default;
+---
+
+<Base titre="Crédits photos" description="Auteurs et licences des photographies utilisées sur ce site fictif.">
+  <section class="entete-page trame">
+    <div class="conteneur">
+      <p class="surtitre">Informations</p>
+      <h1>Crédits <em>photos</em>.</h1>
+      <p class="chapo">
+        Photographies issues de Wikimedia Commons, sous licences libres. Elles servent d'illustration et ne montrent pas les
+        projets fictifs décrits sur ce site.
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <ul class="conteneur credits">
+      {
+        credits.map((c) => {
+          const image = vignette(c.fichier);
+          return (
+            <li>
+              {image && <Image src={image} alt="" width={160} height={120} fit="cover" />}
+              <div>
+                <p class="credit-titre">{c.titre.replace(/\.jpe?g$/i, '')}</p>
+                <p class="credit-meta">
+                  {c.auteur} · {c.licenceUrl ? <a href={c.licenceUrl} rel="license noopener">{c.licence}</a> : c.licence} ·{' '}
+                  <a href={c.source} rel="noopener">Source</a>
+                </p>
+              </div>
+            </li>
+          );
+        })
+      }
+    </ul>
+  </section>
+</Base>
+
+<style>
+  .credits {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    border-block-start: 1px solid var(--encre);
+
+    & li {
+      display: grid;
+      grid-template-columns: 6rem 1fr;
+      gap: 1.4rem;
+      align-items: center;
+      padding-block: 1.1rem;
+      border-block-end: 1px solid var(--trait);
+    }
+
+    & :global(img) {
+      inline-size: 6rem;
+      block-size: 4.5rem;
+      object-fit: cover;
+    }
+  }
+
+  .credit-titre {
+    font-weight: 500;
+  }
+
+  .credit-meta {
+    font-size: 0.9rem;
+    color: var(--gris);
+  }
+</style>

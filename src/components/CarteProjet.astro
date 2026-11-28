@@ -1,0 +1,129 @@
+---
+import { Image } from 'astro:assets';
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  projet: CollectionEntry<'projets'>;
+  grande?: boolean;
+  priorite?: boolean;
+}
+const { projet, grande = false, priorite = false } = Astro.props;
+const p = projet.data;
+---
+
+<article class:list={['carte', { grande }]} data-categorie={p.categorie}>
+  <a href={`/projets/${projet.id}`} class="lien">
+    <div class="cadre">
+      <Image
+        src={p.couverture}
+        alt={p.couvertureAlt}
+        layout="full-width"
+        widths={[480, 800, 1200, 1600]}
+        sizes={grande ? '(width >= 56rem) 60vw, 100vw' : '(width >= 56rem) 40vw, 100vw'}
+        priority={priorite}
+      />
+      <span class="statut">{p.statut}</span>
+    </div>
+    <div class="legende">
+      <h3>{p.titre}</h3>
+      <p class="meta">
+        <span>{p.categorie}</span>
+        <span>{p.lieu}</span>
+        <span>{p.annee}</span>
+      </p>
+    </div>
+  </a>
+</article>
+
+<style>
+  .carte {
+    container-type: inline-size;
+  }
+
+  .lien {
+    display: grid;
+    gap: 1.2rem;
+    text-decoration: none;
+    color: inherit;
+  }
+
+  .cadre {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 5;
+    background: var(--pierre);
+
+    & img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      filter: grayscale(0.15) contrast(1.02);
+      transition:
+        scale 1.2s var(--courbe),
+        filter 0.8s var(--courbe);
+    }
+  }
+
+  .grande .cadre {
+    aspect-ratio: 16 / 11;
+  }
+
+  .lien:hover .cadre img {
+    scale: 1.04;
+    filter: grayscale(0) contrast(1.04);
+  }
+
+  .statut {
+    position: absolute;
+    inset-block-start: 1rem;
+    inset-inline-start: 1rem;
+    padding: 0.35rem 0.75rem;
+    background: oklch(from var(--blanc) l c h / 0.92);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .legende {
+    display: grid;
+    gap: 0.3rem;
+
+    & h3 {
+      font-size: var(--t-3);
+      transition: color 0.3s;
+    }
+  }
+
+  .lien:hover h3 {
+    color: var(--bronze);
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.2rem;
+    font-size: var(--t-0);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gris);
+
+    & span + span::before {
+      content: '';
+      display: inline-block;
+      inline-size: 0.35rem;
+      block-size: 0.35rem;
+      margin-inline-end: 1.2rem;
+      vertical-align: middle;
+      border: 1px solid var(--bronze);
+      rotate: 45deg;
+    }
+  }
+
+  /* Dans une carte étroite, la légende passe sur une seule colonne serrée. */
+  @container (width < 22rem) {
+    .legende h3 {
+      font-size: var(--t-2);
+    }
+  }
+</style>

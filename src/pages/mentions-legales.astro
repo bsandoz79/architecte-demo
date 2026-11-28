@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base titre="Mentions légales" description="Mentions légales et avertissement : site fictif réalisé à titre de démonstration.">
+  <section class="entete-page trame">
+    <div class="conteneur">
+      <p class="surtitre">Informations</p>
+      <h1>Un site <em>fictif</em>.</h1>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur texte mentions">
+      <h2>Avertissement</h2>
+      <p>
+        Ce site est une <strong>démonstration</strong> réalisée par Baptiste Sandoz, développeur web. Il montre ce que
+        pourrait être le site d'une agence d'architecture parisienne.
+      </p>
+      <ul>
+        <li>L'agence « Baptiste Sandoz Architecture » <strong>n'existe pas</strong>.</li>
+        <li>Baptiste Sandoz <strong>n'est pas architecte</strong> et n'exerce aucune mission d'architecture.</li>
+        <li>Les projets, lieux, dates, surfaces, chiffres, distinctions, membres de l'équipe et citations sont <strong>imaginaires</strong>.</li>
+        <li>L'adresse, l'e-mail (domaine example.com, réservé aux exemples) et le téléphone sont <strong>fictifs</strong>.</li>
+        <li>Le formulaire de contact n'envoie et n'enregistre <strong>aucune donnée</strong>.</li>
+      </ul>
+      <p>
+        En France, le titre d'architecte est protégé par la loi du 3 janvier 1977 sur l'architecture : seules les personnes
+        inscrites au tableau de l'Ordre des architectes peuvent le porter.
+      </p>
+
+      <h2>Photographies</h2>
+      <p>
+        Les photographies proviennent de Wikimedia Commons et sont publiées sous licences libres (Creative Commons). Elles
+        illustrent une ambiance et <strong>ne représentent pas les projets décrits</strong>. Leurs auteurs et licences sont
+        détaillés sur la page <a href="/credits">Crédits photos</a>.
+      </p>
+
+      <h2>Données personnelles et cookies</h2>
+      <p>Ce site ne dépose aucun cookie, n'utilise aucun outil de mesure d'audience et ne collecte aucune donnée personnelle.</p>
+
+      <h2>Référencement</h2>
+      <p>Toutes les pages demandent aux moteurs de recherche de ne pas les indexer, pour éviter toute confusion avec une agence réelle.</p>
+
+      <h2>Conception</h2>
+      <p>Conception et développement : Baptiste Sandoz, développeur web.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .mentions {
+    & h2 {
+      font-size: var(--t-3);
+      margin-block-start: 2.6em;
+
+      &:first-child {
+        margin-block-start: 0;
+      }
+    }
+
+    & ul {
+      padding-inline-start: 1.2rem;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    & li::marker {
+      color: var(--bronze);
+    }
+  }
+</style>

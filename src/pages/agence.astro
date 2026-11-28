@@ -1,0 +1,355 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Formes from '../components/Formes.astro';
+import { distinctions, equipe } from '../data/agence';
+import maquette from '../assets/photos/maquette.jpg';
+import marbre from '../assets/photos/marbre-reseau.jpg';
+
+const parcours = [
+  { annee: '2008', texte: "Diplôme d'architecte (parcours fictif)." },
+  { annee: '2008 · 2014', texte: 'Six années dans de grandes agences parisiennes, sur des équipements culturels et des concours internationaux.' },
+  { annee: '2014', texte: "Création de l'agence, dans un ancien atelier du 7e arrondissement." },
+  { annee: '2019', texte: 'Premier équipement public livré et ouverture du pôle patrimoine.' },
+  { annee: "Aujourd'hui", texte: "Une équipe resserrée, qui suit chaque projet de l'esquisse à la livraison." },
+];
+
+const valeurs = [
+  { titre: 'Précision', texte: 'Chaque ligne, chaque joint, chaque seuil est dessiné. Rien n’est laissé au hasard du chantier.' },
+  { titre: 'Lumière', texte: 'Elle est notre premier matériau. Nous la mesurons, la guidons, la tamisons avant de dessiner les murs.' },
+  { titre: 'Durabilité', texte: 'Des matériaux sobres et réparables, des bâtiments qui consomment peu et vieillissent bien.' },
+];
+---
+
+<Base titre="Agence" description="L'agence fictive Baptiste Sandoz Architecture : parcours, équipe, valeurs et distinctions. Site de démonstration.">
+  <section class="entete-page trame">
+    <div class="conteneur deux-colonnes">
+      <div>
+        <p class="surtitre">Agence</p>
+        <h1>Une agence <em>à taille humaine</em>.</h1>
+      </div>
+      <div class="texte intro">
+        <p class="chapo">
+          Baptiste Sandoz Architecture réunit architectes, architecte d'intérieur et économiste autour d'une même idée : un
+          bâtiment juste naît d'une écoute attentive et d'un dessin patient.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur portrait-grille">
+      <figure class="portrait apparait">
+        <Image src={marbre} alt="" layout="full-width" widths={[600, 1000]} sizes="(width >= 56rem) 40vw, 100vw" class="portrait-fond" />
+        <Formes variante="epure" class="portrait-formes" />
+        <figcaption>
+          <span class="portrait-nom">Baptiste Sandoz</span>
+          <span class="portrait-role">Architecte fondateur, personnage fictif</span>
+        </figcaption>
+      </figure>
+
+      <div>
+        <p class="surtitre">Parcours</p>
+        <h2 class="titre-section">De l'atelier <em>au chantier</em>.</h2>
+        <ol class="parcours">
+          {
+            parcours.map((e) => (
+              <li class="apparait">
+                <span class="annee">{e.annee}</span>
+                <p>{e.texte}</p>
+              </li>
+            ))
+          }
+        </ol>
+        <p class="rappel">
+          En France, le titre d'architecte est protégé : seules les personnes inscrites à l'Ordre des architectes peuvent
+          le porter. Baptiste Sandoz est développeur ; ce portrait est entièrement imaginaire.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-marbre">
+    <div class="conteneur">
+      <p class="surtitre">Valeurs</p>
+      <h2 class="titre-section">Trois mots, <em>tenus</em>.</h2>
+      <ul class="valeurs">
+        {
+          valeurs.map((v, i) => (
+            <li class="apparait">
+              <span class="numero">0{i + 1}</span>
+              <h3>{v.titre}</h3>
+              <p>{v.texte}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur deux-colonnes">
+      <div>
+        <p class="surtitre">Équipe</p>
+        <h2 class="titre-section">Quatre regards, <em>un projet</em>.</h2>
+        <p class="texte">Une équipe volontairement réduite, pour que chaque client garde le même interlocuteur du premier rendez-vous à la remise des clés.</p>
+      </div>
+      <ul class="equipe">
+        {
+          equipe.map((m) => (
+            <li class="apparait">
+              <span class="initiales" aria-hidden="true">{m.initiales}</span>
+              <span class="membre-nom">{m.nom}</span>
+              <span class="membre-role">{m.role}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="atelier">
+    <Image src={maquette} alt="Maquette blanche d'un projet en terrasses, posée sur la table de l'atelier." layout="full-width" widths={[800, 1400, 2000]} sizes="100vw" />
+  </section>
+
+  <section class="section">
+    <div class="conteneur">
+      <p class="surtitre">Distinctions</p>
+      <h2 class="titre-section">Quelques <em>reconnaissances</em>.</h2>
+      <ul class="distinctions">
+        {
+          distinctions.map((d) => (
+            <li class="apparait">
+              <span class="annee">{d.annee}</span>
+              <span class="distinction-titre">{d.titre}</span>
+              <span class="distinction-projet">{d.projet}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="rappel">Distinctions imaginaires, comme l'ensemble des projets présentés.</p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .entete-page h1 {
+    margin-block-end: 0;
+  }
+
+  .intro {
+    align-self: end;
+  }
+
+  .portrait-grille {
+    display: grid;
+    gap: clamp(2.5rem, 1rem + 5vw, 7rem);
+
+    @media (width >= 56rem) {
+      grid-template-columns: 5fr 7fr;
+      align-items: start;
+    }
+  }
+
+  .portrait {
+    position: relative;
+    aspect-ratio: 4 / 5;
+    overflow: clip;
+    display: grid;
+    place-items: center;
+    background: var(--marbre);
+
+    & :global(.portrait-fond) {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      opacity: 0.6;
+    }
+
+    & :global(.portrait-formes) {
+      position: relative;
+      inline-size: 72%;
+      color: oklch(from var(--encre) l c h / 0.7);
+    }
+
+    & figcaption {
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 0;
+      display: grid;
+      gap: 0.2rem;
+      padding: 1.6rem;
+      background: linear-gradient(transparent, oklch(from var(--blanc) l c h / 0.95) 45%);
+    }
+
+    @media (width >= 56rem) {
+      position: sticky;
+      inset-block-start: 7rem;
+    }
+  }
+
+  .portrait-nom {
+    font-family: var(--police-titre);
+    font-size: var(--t-3);
+    line-height: 1;
+  }
+
+  .portrait-role {
+    font-size: var(--t-0);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+
+  .parcours {
+    list-style: none;
+    padding: 0;
+    border-inline-start: 1px solid var(--trait);
+
+    & li {
+      position: relative;
+      padding: 0 0 2.2rem 2rem;
+
+      &::before {
+        content: '';
+        position: absolute;
+        inset-inline-start: -0.3rem;
+        inset-block-start: 0.55rem;
+        inline-size: 0.6rem;
+        block-size: 0.6rem;
+        background: var(--blanc);
+        border: 1px solid var(--bronze);
+        rotate: 45deg;
+      }
+    }
+
+    & p {
+      color: var(--gris);
+      max-inline-size: 52ch;
+    }
+  }
+
+  .annee {
+    display: block;
+    font-family: var(--police-titre);
+    font-size: var(--t-2);
+    color: var(--bronze);
+  }
+
+  .rappel {
+    margin-block-start: 1.5rem;
+    padding: 1.2rem 1.4rem;
+    border-inline-start: 2px solid var(--bronze);
+    background: var(--marbre);
+    font-size: 0.95rem;
+    color: var(--gris);
+    max-inline-size: 60ch;
+  }
+
+  .valeurs {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+    gap: clamp(2rem, 1rem + 3vw, 4rem);
+    margin-block-start: 3rem;
+
+    & h3 {
+      font-size: var(--t-3);
+      margin-block: 0.6rem 0.8rem;
+    }
+
+    & p {
+      color: var(--gris);
+    }
+  }
+
+  .numero {
+    font-size: var(--t-0);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--bronze);
+  }
+
+  .equipe {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+    gap: 2.5rem 2rem;
+
+    & li {
+      display: grid;
+      gap: 0.3rem;
+    }
+  }
+
+  .initiales {
+    display: grid;
+    place-items: center;
+    inline-size: 5rem;
+    aspect-ratio: 1;
+    margin-block-end: 1rem;
+    border: 1px solid var(--encre);
+    border-radius: 50%;
+    font-family: var(--police-titre);
+    font-size: 1.7rem;
+    background:
+      linear-gradient(135deg, transparent calc(50% - 0.5px), var(--trait) 50%, transparent calc(50% + 0.5px)),
+      var(--marbre);
+  }
+
+  .membre-nom {
+    font-family: var(--police-titre);
+    font-size: var(--t-2);
+  }
+
+  .membre-role {
+    font-size: 0.92rem;
+    color: var(--gris);
+  }
+
+  .atelier {
+    block-size: min(70vh, 48rem);
+    overflow: clip;
+
+    & :global(img) {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .distinctions {
+    list-style: none;
+    padding: 0;
+    margin-block-start: 2rem;
+    border-block-start: 1px solid var(--encre);
+
+    & li {
+      display: grid;
+      gap: 0.2rem 2rem;
+      padding-block: 1.4rem;
+      border-block-end: 1px solid var(--trait);
+
+      @media (width >= 48rem) {
+        grid-template-columns: 8rem 1fr auto;
+        align-items: baseline;
+      }
+    }
+  }
+
+  .distinction-titre {
+    font-family: var(--police-titre);
+    font-size: var(--t-2);
+  }
+
+  .distinction-projet {
+    font-size: var(--t-0);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+</style>

@@ -1,0 +1,250 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import marbre from '../assets/photos/marbre-dalles.jpg';
+
+const types = ['Maison individuelle', 'Réhabilitation', 'Architecture intérieure', 'Logements ou bureaux', 'Équipement public', 'Autre'];
+---
+
+<Base titre="Contact" description="Contacter l'agence fictive Baptiste Sandoz Architecture. Site de démonstration : aucun message n'est envoyé.">
+  <section class="entete-page trame">
+    <div class="conteneur">
+      <p class="surtitre">Contact</p>
+      <h1>Parlons de <em>votre lieu</em>.</h1>
+      <p class="chapo">Décrivez votre projet en quelques lignes. Nous revenons vers vous pour organiser une première visite.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur contact-grille">
+      <form class="formulaire" id="formulaire-contact" novalidate>
+        <p class="avertissement" role="note">
+          <strong>Site fictif :</strong> ce formulaire fonctionne pour la démonstration, mais aucun message n'est envoyé ni enregistré.
+        </p>
+
+        <div class="champ">
+          <label for="nom">Nom et prénom</label>
+          <input id="nom" name="nom" type="text" autocomplete="name" required />
+        </div>
+
+        <div class="champ">
+          <label for="email">Adresse e-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" required />
+        </div>
+
+        <div class="champ">
+          <label for="telephone">Téléphone <span class="facultatif">(facultatif)</span></label>
+          <input id="telephone" name="telephone" type="tel" autocomplete="tel" inputmode="tel" />
+        </div>
+
+        <div class="champ">
+          <label for="type">Type de projet</label>
+          <select id="type" name="type" required>
+            <option value="">Choisir…</option>
+            {types.map((t) => <option>{t}</option>)}
+          </select>
+        </div>
+
+        <div class="champ champ-large">
+          <label for="message">Votre projet</label>
+          <textarea id="message" name="message" rows="6" minlength="20" required placeholder="Lieu, surface, calendrier, envies…"></textarea>
+        </div>
+
+        <div class="champ-case champ-large">
+          <input id="accord" name="accord" type="checkbox" required />
+          <label for="accord">J'accepte que mes informations servent uniquement à répondre à ma demande.</label>
+        </div>
+
+        <div class="champ-large envoi">
+          <button class="bouton" type="submit">Envoyer la demande</button>
+          <p class="statut" id="statut" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+
+      <aside class="coordonnees">
+        <div class="coordonnees-image">
+          <Image src={marbre} alt="" layout="full-width" widths={[600, 1000]} sizes="(width >= 56rem) 35vw, 100vw" />
+        </div>
+        <dl>
+          <div>
+            <dt>Agence</dt>
+            <dd>Adresse fictive<br />Paris 7e</dd>
+          </div>
+          <div>
+            <dt>E-mail</dt>
+            <dd><a href="mailto:contact@example.com">contact@example.com</a></dd>
+          </div>
+          <div>
+            <dt>Téléphone</dt>
+            <dd>01 00 00 00 00 (numéro fictif)</dd>
+          </div>
+          <div>
+            <dt>Rendez-vous</dt>
+            <dd>Du lundi au vendredi, sur rendez-vous</dd>
+          </div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Validation native du navigateur, puis message : rien n'est envoyé, le site est fictif.
+  const formulaire = document.querySelector<HTMLFormElement>('#formulaire-contact');
+  const statut = document.querySelector<HTMLParagraphElement>('#statut');
+
+  formulaire?.addEventListener('submit', (evenement) => {
+    evenement.preventDefault();
+    if (!formulaire.checkValidity()) {
+      formulaire.reportValidity();
+      return;
+    }
+    const nom = new FormData(formulaire).get('nom')?.toString().trim().split(' ')[0] ?? '';
+    if (statut) {
+      statut.textContent = `Merci ${nom}. Ce site étant fictif, votre demande n'a été ni envoyée ni enregistrée.`;
+    }
+    formulaire.reset();
+  });
+</script>
+
+<style>
+  .contact-grille {
+    display: grid;
+    gap: clamp(3rem, 2rem + 4vw, 6rem);
+
+    @media (width >= 56rem) {
+      grid-template-columns: 7fr 4fr;
+      align-items: start;
+    }
+  }
+
+  .formulaire {
+    display: grid;
+    gap: 1.8rem 2rem;
+
+    @media (width >= 40rem) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  .avertissement,
+  .champ-large {
+    grid-column: 1 / -1;
+  }
+
+  .avertissement {
+    padding: 1rem 1.3rem;
+    border-inline-start: 2px solid var(--bronze);
+    background: var(--marbre);
+    font-size: 0.95rem;
+    color: var(--gris);
+  }
+
+  .champ {
+    display: grid;
+    gap: 0.5rem;
+
+    & label {
+      font-size: var(--t-0);
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    & input,
+    & select,
+    & textarea {
+      inline-size: 100%;
+      padding: 0.85rem 0;
+      border: 0;
+      border-block-end: 1px solid var(--trait);
+      border-radius: 0;
+      background: transparent;
+      transition: border-color 0.3s;
+      field-sizing: content;
+
+      &:focus {
+        outline: none;
+        border-block-end-color: var(--encre);
+      }
+
+      &:user-invalid {
+        border-block-end-color: oklch(52% 0.17 28);
+      }
+    }
+
+    & textarea {
+      min-block-size: 8rem;
+      resize: vertical;
+    }
+  }
+
+  .facultatif {
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: none;
+    color: var(--gris);
+  }
+
+  .champ-case {
+    display: flex;
+    gap: 0.9rem;
+    align-items: start;
+    font-size: 0.95rem;
+    color: var(--gris);
+
+    & input {
+      accent-color: var(--encre);
+      inline-size: 1.15rem;
+      block-size: 1.15rem;
+      margin-block-start: 0.3rem;
+    }
+  }
+
+  .envoi {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .statut:not(:empty) {
+    padding: 0.9rem 1.2rem;
+    background: var(--marbre);
+    border-inline-start: 2px solid var(--bronze);
+  }
+
+  .coordonnees {
+    display: grid;
+    gap: 2rem;
+
+    & dl {
+      display: grid;
+      border-block-start: 1px solid var(--encre);
+    }
+
+    & dl > div {
+      padding-block: 1.1rem;
+      border-block-end: 1px solid var(--trait);
+    }
+
+    & dt {
+      font-size: var(--t-0);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gris);
+      margin-block-end: 0.3rem;
+    }
+  }
+
+  .coordonnees-image {
+    aspect-ratio: 3 / 2;
+    overflow: clip;
+
+    & :global(img) {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+  }
+</style>

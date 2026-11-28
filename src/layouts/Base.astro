@@ -1,0 +1,60 @@
+---
+import '@fontsource-variable/manrope';
+import '@fontsource/cormorant-garamond/300.css';
+import '@fontsource/cormorant-garamond/400.css';
+import '@fontsource/cormorant-garamond/400-italic.css';
+import '@fontsource/cormorant-garamond/500.css';
+import '../styles/global.css';
+import BandeauFictif from '../components/BandeauFictif.astro';
+import Entete from '../components/Entete.astro';
+import Pied from '../components/Pied.astro';
+
+interface Props {
+  titre: string;
+  description: string;
+}
+const { titre, description } = Astro.props;
+const titreComplet = titre === 'Accueil' ? 'Baptiste Sandoz Architecture (site fictif)' : `${titre} · Baptiste Sandoz Architecture (site fictif)`;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titreComplet}</title>
+    <meta name="description" content={description} />
+    <!-- Site fictif : il ne doit pas apparaître dans les moteurs de recherche comme une vraie agence. -->
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="theme-color" content="#fbfaf8" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta property="og:title" content={titreComplet} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <a class="evitement" href="#contenu">Aller au contenu</a>
+    <BandeauFictif />
+    <Entete />
+    <main id="contenu">
+      <slot />
+    </main>
+    <Pied />
+  </body>
+</html>
+
+<style>
+  .evitement {
+    position: absolute;
+    inset-inline-start: 1rem;
+    inset-block-start: -10rem;
+    z-index: 100;
+    padding: 0.8rem 1.2rem;
+    background: var(--encre);
+    color: var(--blanc);
+
+    &:focus {
+      inset-block-start: 1rem;
+    }
+  }
+</style>

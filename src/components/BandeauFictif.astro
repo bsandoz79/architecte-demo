@@ -1,0 +1,32 @@
+---
+/** Rappel sur chaque page : le site, l'agence et les projets sont imaginaires. */
+---
+
+<aside class="bandeau" aria-label="Avertissement">
+  <p>
+    <strong>Site fictif.</strong> Démonstration réalisée par Baptiste Sandoz, développeur : il n'est pas architecte et cette agence n'existe pas.
+    <a href="/mentions-legales">En savoir plus</a>
+  </p>
+</aside>
+
+<style>
+  .bandeau {
+    background: var(--encre);
+    color: var(--marbre);
+    font-size: var(--t-0);
+    text-align: center;
+    padding: 0.55rem var(--gouttiere);
+    line-height: 1.5;
+
+    & strong {
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--bronze-clair);
+    }
+
+    & a {
+      color: var(--blanc);
+      margin-inline-start: 0.4rem;
+    }
+  }
+</style>

@@ -1,0 +1,225 @@
+---
+import type { GetStaticPaths } from 'astro';
+import { Image } from 'astro:assets';
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export const getStaticPaths = (async () => {
+  const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b.data.ordre);
+  return projets.map((projet, i) => ({
+    params: { id: projet.id },
+    props: { projet, suivant: projets[(i + 1) % projets.length]! },
+  }));
+}) satisfies GetStaticPaths;
+
+const { projet, suivant } = Astro.props;
+const p = projet.data;
+const { Content } = await render(projet);
+
+const fiche = [
+  ['Programme', p.categorie],
+  ['Lieu', p.lieu],
+  ['Année', String(p.annee)],
+  ['Statut', p.statut],
+  ['Surface', p.surface],
+  ["Maître d'ouvrage", p.maitreOuvrage],
+] as const;
+---
+
+<Base titre={p.titre} description={p.accroche}>
+  <article>
+    <header class="conteneur tete">
+      <a class="retour lien-fleche" href="/projets">Projets</a>
+      <p class="surtitre">{p.categorie} · {p.lieu}</p>
+      <h1>{p.titre}</h1>
+      <p class="chapo">{p.accroche}</p>
+    </header>
+
+    <figure class="couverture">
+      <Image src={p.couverture} alt={p.couvertureAlt} layout="full-width" widths={[800, 1280, 1920, 2400]} sizes="100vw" priority />
+    </figure>
+
+    <div class="conteneur section corps">
+      <aside class="fiche" aria-label="Fiche du projet">
+        <dl>
+          {
+            fiche.map(([terme, valeur]) => (
+              <div>
+                <dt>{terme}</dt>
+                <dd>{valeur}</dd>
+              </div>
+            ))
+          }
+        </dl>
+        <p class="avertissement">Projet fictif. Les photos, libres de droits, illustrent l'ambiance et ne montrent pas ce projet.</p>
+      </aside>
+
+      <div class="texte recit">
+        <Content />
+      </div>
+    </div>
+
+    {
+      p.galerie.length > 0 && (
+        <section class="conteneur galerie" aria-label="Galerie">
+          {p.galerie.map((g) => (
+            <figure class="apparait">
+              <Image src={g.src} alt={g.alt} layout="full-width" widths={[640, 1024, 1600]} sizes="(width >= 56rem) 50vw, 100vw" />
+            </figure>
+          ))}
+        </section>
+      )
+    }
+
+    <nav class="suivant section-marbre" aria-label="Projet suivant">
+      <a class="conteneur suivant-lien" href={`/projets/${suivant.id}`}>
+        <span class="surtitre">Projet suivant</span>
+        <span class="suivant-titre">{suivant.data.titre}</span>
+        <span class="suivant-meta">{suivant.data.categorie} · {suivant.data.lieu}</span>
+      </a>
+    </nav>
+  </article>
+</Base>
+
+<style>
+  .tete {
+    padding-block: clamp(2.5rem, 2rem + 3vw, 5rem) clamp(2rem, 1rem + 3vw, 4rem);
+
+    & h1 {
+      font-size: var(--t-5);
+      font-weight: 300;
+      margin-block: 1rem 1.4rem;
+    }
+  }
+
+  .retour {
+    display: flex;
+    inline-size: fit-content;
+    margin-block-end: 2.5rem;
+    flex-direction: row-reverse;
+  }
+
+  .couverture {
+    block-size: min(78vh, 56rem);
+    overflow: clip;
+
+    & :global(img) {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      object-position: center 35%;
+    }
+  }
+
+  .corps {
+    display: grid;
+    gap: 3rem;
+
+    @media (width >= 56rem) {
+      grid-template-columns: 20rem 1fr;
+      gap: 6rem;
+    }
+  }
+
+  .fiche {
+    @media (width >= 56rem) {
+      position: sticky;
+      inset-block-start: 7rem;
+      align-self: start;
+    }
+
+    & dl {
+      display: grid;
+      border-block-start: 1px solid var(--encre);
+    }
+
+    & div {
+      display: grid;
+      grid-template-columns: 9rem 1fr;
+      gap: 1rem;
+      padding-block: 0.9rem;
+      border-block-end: 1px solid var(--trait);
+    }
+
+    & dt {
+      font-size: var(--t-0);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gris);
+    }
+
+    & dd {
+      font-weight: 500;
+    }
+  }
+
+  .avertissement {
+    margin-block-start: 1.4rem;
+    font-size: var(--t-0);
+    font-style: italic;
+    color: var(--gris);
+  }
+
+  .recit {
+    font-size: 1.12rem;
+
+    & :global(p:first-child) {
+      font-family: var(--police-titre);
+      font-size: var(--t-2);
+      line-height: 1.45;
+      color: var(--encre);
+    }
+  }
+
+  .galerie {
+    display: grid;
+    gap: clamp(1rem, 0.5rem + 2vw, 2.5rem);
+    padding-block-end: var(--espace-section);
+
+    @media (width >= 56rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      & figure:nth-child(2) {
+        margin-block-start: 8rem;
+      }
+    }
+
+    & figure {
+      aspect-ratio: 4 / 5;
+      overflow: clip;
+    }
+
+    & :global(img) {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .suivant-lien {
+    display: grid;
+    gap: 0.8rem;
+    padding-block: clamp(4rem, 3rem + 4vw, 7rem);
+    text-decoration: none;
+
+    &:hover .suivant-titre {
+      color: var(--bronze);
+      font-style: italic;
+    }
+  }
+
+  .suivant-titre {
+    font-family: var(--police-titre);
+    font-size: var(--t-5);
+    font-weight: 300;
+    line-height: 1;
+    transition: color 0.4s;
+  }
+
+  .suivant-meta {
+    font-size: var(--t-0);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+</style>

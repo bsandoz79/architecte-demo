@@ -1,0 +1,198 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import Formes from '../components/Formes.astro';
+import { demarche, expertises } from '../data/agence';
+import escalier from '../assets/photos/escalier-blanc.jpg';
+import brise from '../assets/photos/brise-soleil.jpg';
+---
+
+<Base titre="Expertises" description="Architecture neuve, réhabilitation, architecture intérieure, concours : les expertises de l'agence fictive Baptiste Sandoz Architecture.">
+  <section class="entete-page trame">
+    <div class="conteneur entete-grille">
+      <div>
+        <p class="surtitre">Expertises</p>
+        <h1>Penser <em>large</em>, dessiner <em>fin</em>.</h1>
+        <p class="chapo">Quatre domaines complémentaires, menés par la même équipe, pour garder une cohérence de l'échelle urbaine à la poignée de porte.</p>
+      </div>
+      <Formes variante="arc" class="entete-formes" />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur">
+      <ol class="domaines">
+        {
+          expertises.map((e, i) => (
+            <li class="domaine apparait">
+              <div class="domaine-tete">
+                <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                  <path d={e.trace} fill="none" stroke="currentColor" stroke-width="1.2" />
+                </svg>
+                <span class="numero">0{i + 1}</span>
+              </div>
+              <div>
+                <h2>{e.titre}</h2>
+                <p class="resume">{e.resume}</p>
+              </div>
+              <ul class="details">
+                {e.details.map((d) => (
+                  <li>{d}</li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="duo">
+    <figure>
+      <Image src={escalier} alt="Escalier hélicoïdal blanc vu d'en haut." layout="full-width" widths={[640, 1024, 1600]} sizes="(width >= 56rem) 50vw, 100vw" />
+    </figure>
+    <figure>
+      <Image src={brise} alt="Brise-soleil blancs en lames obliques." layout="full-width" widths={[640, 1024, 1600]} sizes="(width >= 56rem) 50vw, 100vw" />
+    </figure>
+  </section>
+
+  <section class="section section-marbre trame">
+    <div class="conteneur">
+      <p class="surtitre">Démarche</p>
+      <h2 class="titre-section">Comment nous <em>travaillons</em>.</h2>
+      <ol class="liste-numerotee">
+        {
+          demarche.map((d) => (
+            <li class="apparait">
+              <h3>{d.titre}</h3>
+              <p>{d.texte}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="conteneur fin">
+      <h2 class="titre-section">Un terrain, un bâtiment, <em>une idée</em> ?</h2>
+      <a class="bouton" href="/contact">En parler avec l'agence</a>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .entete-grille {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+
+    @media (width >= 56rem) {
+      grid-template-columns: 2fr 1fr;
+    }
+  }
+
+  .entete-grille :global(.entete-formes) {
+    max-inline-size: 22rem;
+    justify-self: end;
+  }
+
+  .domaines {
+    list-style: none;
+    padding: 0;
+    border-block-start: 1px solid var(--encre);
+  }
+
+  .domaine {
+    display: grid;
+    gap: 1.5rem 3rem;
+    padding-block: clamp(2.5rem, 2rem + 2vw, 4rem);
+    border-block-end: 1px solid var(--trait);
+
+    @media (width >= 56rem) {
+      grid-template-columns: 8rem 1fr 1fr;
+    }
+
+    & h2 {
+      font-size: var(--t-3);
+      margin-block-end: 0.8rem;
+    }
+  }
+
+  .domaine-tete {
+    display: flex;
+    align-items: start;
+    gap: 1rem;
+
+    & svg {
+      inline-size: 3.6rem;
+      color: var(--bronze);
+    }
+
+    @media (width >= 56rem) {
+      flex-direction: column;
+    }
+  }
+
+  .numero {
+    font-size: var(--t-0);
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    color: var(--gris);
+  }
+
+  .resume {
+    color: var(--gris);
+    max-inline-size: 40ch;
+  }
+
+  .details {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 0.7rem;
+
+    & li {
+      display: flex;
+      gap: 0.9rem;
+      align-items: baseline;
+
+      &::before {
+        content: '';
+        flex: none;
+        inline-size: 0.45rem;
+        block-size: 0.45rem;
+        border: 1px solid var(--bronze);
+        rotate: 45deg;
+        translate: 0 -0.1rem;
+      }
+    }
+  }
+
+  .duo {
+    display: grid;
+    gap: 2px;
+    background: var(--blanc);
+
+    @media (width >= 56rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    & figure {
+      aspect-ratio: 4 / 3;
+      overflow: clip;
+    }
+
+    & :global(img) {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .fin {
+    display: grid;
+    justify-items: start;
+    gap: 1rem;
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+/** Monogramme de l'agence : un carré, un cercle inscrit et une diagonale, comme un tracé régulateur. */
+interface Props {
+  taille?: number;
+}
+const { taille = 44 } = Astro.props;
+---
+
+<svg class="monogramme" width={taille} height={taille} viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+  <rect x="1.5" y="1.5" width="45" height="45" fill="none" stroke="currentColor" stroke-width="1.2"></rect>
+  <circle cx="24" cy="24" r="22.5" fill="none" stroke="currentColor" stroke-width="0.8"></circle>
+  <line x1="1.5" y1="46.5" x2="46.5" y2="1.5" stroke="currentColor" stroke-width="0.8"></line>
+  <circle cx="24" cy="24" r="2.6" class="point"></circle>
+</svg>
+
+<style>
+  .monogramme {
+    flex: none;
+
+    & .point {
+      fill: var(--bronze);
+    }
+  }
+</style>
