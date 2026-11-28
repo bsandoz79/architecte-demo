@@ -5,22 +5,22 @@ import Base from '../layouts/Base.astro';
 import CarteProjet from '../components/CarteProjet.astro';
 import Formes from '../components/Formes.astro';
 import { expertises, demarche } from '../data/agence';
-import courbes from '../assets/photos/courbes-blanches.jpg';
+import hall from '../assets/photos/hall-blanc.jpg';
 import marbre from '../assets/photos/marbre-veines.jpg';
 
 const vedettes = (await getCollection('projets', (p) => p.data.vedette)).sort((a, b) => a.data.ordre - b.data.ordre);
 ---
 
-<Base titre="Accueil" description="Baptiste Sandoz Architecture, agence d'architecture fictive à Paris : maisons, équipements culturels, bureaux et patrimoine. Site de démonstration.">
+<Base titre="Accueil" description="Baptiste Sandoz Architecture, agence d'architecture fictive à Paris, spécialisée dans l'hôtellerie de luxe : palaces, resorts, spas. Site de démonstration.">
   <!-- Ouverture -->
   <section class="ouverture trame">
     <div class="conteneur ouverture-grille">
       <div class="ouverture-texte">
-        <p class="surtitre">Agence d'architecture · Paris</p>
+        <p class="surtitre">Architecture hôtelière · Paris</p>
         <h1>L'architecture comme une <em>matière</em>.</h1>
         <p class="chapo">
-          Nous dessinons des lieux précis, lumineux et durables, où chaque ligne a une raison d'être et chaque matériau une
-          vérité.
+          Palaces, resorts, spas et tables d'exception : nous dessinons des lieux d'accueil précis, lumineux et durables, où
+          chaque détail sert l'hospitalité.
         </p>
         <div class="actions">
           <a class="bouton" href="/projets">Voir les projets</a>
@@ -30,8 +30,8 @@ const vedettes = (await getCollection('projets', (p) => p.data.vedette)).sort((a
 
       <div class="ouverture-visuel">
         <Image
-          src={courbes}
-          alt="Lames blanches courbes qui s'enroulent, en noir et blanc."
+          src={hall}
+          alt="Galerie d'entrée d'un hôtel aux murs blancs, ornée de cadres et éclairée par un lustre."
           layout="full-width"
           widths={[640, 960, 1280, 1800]}
           sizes="(width >= 56rem) 50vw, 100vw"
@@ -53,19 +53,19 @@ const vedettes = (await getCollection('projets', (p) => p.data.vedette)).sort((a
       <div class="apparait">
         <div class="texte">
           <p>
-            Fondée à Paris, l'agence conçoit des bâtiments qui tiennent dans le temps. Nous partons toujours du lieu : sa
-            lumière, son sol, son histoire. Puis nous retirons tout ce qui n'est pas nécessaire.
+            Fondée à Paris, l'agence conçoit des hôtels qui tiennent dans le temps. Nous partons toujours du lieu : sa
+            lumière, son paysage, son histoire. Puis nous retirons tout ce qui n'est pas nécessaire au repos de l'hôte.
           </p>
           <p>
-            Cette exigence de simplicité se retrouve dans nos matériaux, pierre, béton blanc, chaux, bois, choisis pour leur
-            tenue et leur manière de vieillir. Elle se retrouve aussi dans notre façon de travailler : un interlocuteur unique,
-            des décisions expliquées, un chantier suivi jusqu'à la dernière poignée de porte.
+            Le luxe, pour nous, n'est pas l'accumulation : c'est le marbre juste, le silence d'une chambre, une baignoire
+            face au jardin. Nous travaillons main dans la main avec les exploitants, jusqu'à la dernière poignée de porte et
+            la première nuit des clients.
           </p>
         </div>
         <dl class="chiffres">
           <div><dt>Années d'exercice</dt><dd>18</dd></div>
-          <div><dt>Projets livrés</dt><dd>64</dd></div>
-          <div><dt>Prix et distinctions</dt><dd>9</dd></div>
+          <div><dt>Hôtels livrés</dt><dd>27</dd></div>
+          <div><dt>Chambres dessinées</dt><dd>1 400</dd></div>
         </dl>
         <p class="note">Chiffres fictifs, pour la démonstration.</p>
       </div>
@@ -78,7 +78,7 @@ const vedettes = (await getCollection('projets', (p) => p.data.vedette)).sort((a
       <div class="entete-section">
         <div>
           <p class="surtitre">Projets choisis</p>
-          <h2 class="titre-section">Trois manières de <em>tenir la lumière</em>.</h2>
+          <h2 class="titre-section">Trois manières de <em>recevoir</em>.</h2>
         </div>
         <a class="lien-fleche" href="/projets">Tous les projets</a>
       </div>
@@ -94,7 +94,7 @@ const vedettes = (await getCollection('projets', (p) => p.data.vedette)).sort((a
     <Image src={marbre} alt="" layout="full-width" widths={[800, 1400, 2000]} sizes="100vw" class="bande-fond" />
     <figure class="conteneur citation apparait">
       <blockquote>
-        <p>« Un bon bâtiment ne se remarque pas d'abord. Il se ressent : dans la lumière, le silence, la justesse d'un seuil. »</p>
+        <p>« Un grand hôtel ne se remarque pas d'abord. Il se ressent : dans la lumière, le silence, la justesse d'un seuil. »</p>
       </blockquote>
       <figcaption>Baptiste Sandoz, architecte (personnage fictif)</figcaption>
     </figure>
@@ -146,7 +146,7 @@ const vedettes = (await getCollection('projets', (p) => p.data.vedette)).sort((a
       <div>
         <p class="surtitre">Un projet ?</p>
         <h2 class="titre-section">Commençons par <em>le lieu</em>.</h2>
-        <p class="chapo">Une maison, une réhabilitation, un équipement : racontez-nous ce que vous imaginez.</p>
+        <p class="chapo">Un hôtel à créer, un palace à rénover, un spa à imaginer : racontez-nous votre lieu.</p>
         <a class="bouton" href="/contact">Prendre contact</a>
       </div>
       <Formes variante="arc" class="appel-formes" />

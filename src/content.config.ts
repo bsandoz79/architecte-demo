@@ -9,7 +9,7 @@ const projets = defineCollection({
     z.object({
       titre: z.string(),
       accroche: z.string().max(140),
-      categorie: z.enum(['Résidentiel', 'Culture', 'Tertiaire', 'Logement', 'Patrimoine', 'Équipement public']),
+      categorie: z.enum(['Palace', 'Resort', 'Hôtel urbain', 'Spa', 'Restaurant', 'Patrimoine']),
       lieu: z.string(),
       annee: z.number().int(),
       statut: z.enum(['Livré', 'En chantier', 'Concours']),

@@ -3,17 +3,17 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Formes from '../components/Formes.astro';
 import { demarche, expertises } from '../data/agence';
-import escalier from '../assets/photos/escalier-blanc.jpg';
-import brise from '../assets/photos/brise-soleil.jpg';
+import escalier from '../assets/photos/suite-baldaquin.jpg';
+import brise from '../assets/photos/spa-voute.jpg';
 ---
 
-<Base titre="Expertises" description="Architecture neuve, réhabilitation, architecture intérieure, concours : les expertises de l'agence fictive Baptiste Sandoz Architecture.">
+<Base titre="Expertises" description="Hôtels et resorts, patrimoine en hôtel, architecture intérieure, spas et restaurants : les expertises de l'agence fictive Baptiste Sandoz Architecture.">
   <section class="entete-page trame">
     <div class="conteneur entete-grille">
       <div>
         <p class="surtitre">Expertises</p>
         <h1>Penser <em>large</em>, dessiner <em>fin</em>.</h1>
-        <p class="chapo">Quatre domaines complémentaires, menés par la même équipe, pour garder une cohérence de l'échelle urbaine à la poignée de porte.</p>
+        <p class="chapo">Quatre domaines complémentaires, menés par la même équipe, pour garder une cohérence de la façade de l'hôtel à la poignée de la suite.</p>
       </div>
       <Formes variante="arc" class="entete-formes" />
     </div>
@@ -49,10 +49,10 @@ import brise from '../assets/photos/brise-soleil.jpg';
 
   <section class="duo">
     <figure>
-      <Image src={escalier} alt="Escalier hélicoïdal blanc vu d'en haut." layout="full-width" widths={[640, 1024, 1600]} sizes="(width >= 56rem) 50vw, 100vw" />
+      <Image src={escalier} alt="Chambre d'hôtel lumineuse avec un lit à baldaquin aux voilages blancs." layout="full-width" widths={[640, 1024, 1600]} sizes="(width >= 56rem) 50vw, 100vw" />
     </figure>
     <figure>
-      <Image src={brise} alt="Brise-soleil blancs en lames obliques." layout="full-width" widths={[640, 1024, 1600]} sizes="(width >= 56rem) 50vw, 100vw" />
+      <Image src={brise} alt="Bassin intérieur d'un spa sous une voûte claire." layout="full-width" widths={[640, 1024, 1600]} sizes="(width >= 56rem) 50vw, 100vw" />
     </figure>
   </section>
 
@@ -75,7 +75,7 @@ import brise from '../assets/photos/brise-soleil.jpg';
 
   <section class="section">
     <div class="conteneur fin">
-      <h2 class="titre-section">Un terrain, un bâtiment, <em>une idée</em> ?</h2>
+      <h2 class="titre-section">Un lieu, un hôtel, <em>une idée</em> ?</h2>
       <a class="bouton" href="/contact">En parler avec l'agence</a>
     </div>
   </section>

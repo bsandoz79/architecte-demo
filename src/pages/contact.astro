@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import marbre from '../assets/photos/marbre-dalles.jpg';
 
-const types = ['Maison individuelle', 'Réhabilitation', 'Architecture intérieure', 'Logements ou bureaux', 'Équipement public', 'Autre'];
+const types = ['Hôtel ou palace', 'Resort', 'Bâtiment ancien à transformer en hôtel', 'Rénovation de chambres et suites', 'Spa ou piscine', 'Restaurant ou bar', 'Autre'];
 ---
 
 <Base titre="Contact" description="Contacter l'agence fictive Baptiste Sandoz Architecture. Site de démonstration : aucun message n'est envoyé.">
@@ -47,7 +47,7 @@ const types = ['Maison individuelle', 'Réhabilitation', 'Architecture intérieu
 
         <div class="champ champ-large">
           <label for="message">Votre projet</label>
-          <textarea id="message" name="message" rows="6" minlength="20" required placeholder="Lieu, surface, calendrier, envies…"></textarea>
+          <textarea id="message" name="message" rows="6" minlength="20" required placeholder="Lieu, nombre de chambres, calendrier, envies…"></textarea>
         </div>
 
         <div class="champ-case champ-large">

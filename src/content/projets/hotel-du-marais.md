@@ -1,6 +1,6 @@
 ---
 titre: Hôtel du Marais
-accroche: La réhabilitation d'un hôtel particulier du XVIIe siècle, entre restauration fidèle et interventions contemporaines assumées.
+accroche: Un hôtel particulier du XVIIe siècle devenu hôtel de charme de 18 chambres, entre restauration fidèle et ajouts contemporains.
 categorie: Patrimoine
 lieu: Paris 4e
 annee: 2024
@@ -17,8 +17,8 @@ galerie:
     alt: Marbre blanc veiné de fines lignes grises.
 ---
 
-L'hôtel avait perdu sa cohérence au fil de découpages successifs. Le projet a d'abord consisté à retrouver le plan d'origine, à partir des archives et des traces laissées dans les maçonneries.
+L'hôtel particulier avait perdu sa cohérence au fil de découpages successifs. Le projet a d'abord consisté à retrouver le plan d'origine, à partir des archives et des traces laissées dans les maçonneries.
 
-Les éléments historiques, escalier d'honneur, boiseries, cheminées, ont été restaurés à l'identique avec des artisans spécialisés. Les ajouts contemporains, eux, se distinguent clairement : un ascenseur en verre, des sols en marbre clair, des cloisons qui ne touchent jamais les plafonds peints.
+L'escalier d'honneur, les boiseries et les cheminées ont été restaurés à l'identique avec des artisans spécialisés. Les dix-huit chambres occupent les anciens appartements, chacune avec sa cheminée et ses plafonds d'origine.
 
-Cette règle du dialogue lisible entre l'ancien et le nouveau permet de comprendre, en un coup d'œil, ce qui appartient à l'histoire et ce qui appartient à aujourd'hui.
+Les ajouts contemporains se distinguent clairement : un ascenseur en verre, des salles de bains en marbre clair, des cloisons qui ne touchent jamais les plafonds peints. On comprend en un coup d'œil ce qui appartient à l'histoire et ce qui appartient à aujourd'hui.

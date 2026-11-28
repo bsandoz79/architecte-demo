@@ -8,22 +8,22 @@ const projets = (await getCollection('projets')).sort((a, b) => a.data.ordre - b
 // Filtres : une case radio par catégorie présente ; le tri se fait en CSS avec :has(), sans JavaScript.
 const filtres = [
   { id: 'tous', texte: 'Tous' },
-  { id: 'residentiel', texte: 'Résidentiel' },
-  { id: 'logement', texte: 'Logement' },
-  { id: 'tertiaire', texte: 'Tertiaire' },
-  { id: 'culture', texte: 'Culture' },
-  { id: 'equipement', texte: 'Équipement public' },
+  { id: 'palace', texte: 'Palace' },
+  { id: 'resort', texte: 'Resort' },
+  { id: 'urbain', texte: 'Hôtel urbain' },
+  { id: 'spa', texte: 'Spa' },
+  { id: 'restaurant', texte: 'Restaurant' },
   { id: 'patrimoine', texte: 'Patrimoine' },
 ];
 ---
 
-<Base titre="Projets" description="Les projets de l'agence fictive Baptiste Sandoz Architecture : maisons, logements, bureaux, culture et patrimoine.">
+<Base titre="Projets" description="Les projets de l'agence fictive Baptiste Sandoz Architecture : palaces, resorts, hôtels urbains, spas et restaurants.">
   <section class="entete-page trame">
     <div class="conteneur entete-grille">
       <div>
         <p class="surtitre">Projets</p>
-        <h1>Bâtir <em>avec</em> le lieu.</h1>
-        <p class="chapo">Huit projets imaginaires, livrés, en chantier ou en concours, de la maison individuelle à l'équipement public.</p>
+        <h1>L'art de <em>recevoir</em>.</h1>
+        <p class="chapo">Huit projets imaginaires, livrés ou en concours : palaces, resorts, hôtels de ville, spas et tables d'exception.</p>
       </div>
       <Formes variante="plan" class="entete-formes" />
     </div>
@@ -121,11 +121,11 @@ const filtres = [
   }
 
   /* Filtrage par :has() : on masque les cartes d'une autre catégorie que celle cochée. */
-  .page-projets:has(#f-residentiel:checked) :global(.carte:not([data-categorie='Résidentiel'])),
-  .page-projets:has(#f-logement:checked) :global(.carte:not([data-categorie='Logement'])),
-  .page-projets:has(#f-tertiaire:checked) :global(.carte:not([data-categorie='Tertiaire'])),
-  .page-projets:has(#f-culture:checked) :global(.carte:not([data-categorie='Culture'])),
-  .page-projets:has(#f-equipement:checked) :global(.carte:not([data-categorie='Équipement public'])),
+  .page-projets:has(#f-palace:checked) :global(.carte:not([data-categorie='Palace'])),
+  .page-projets:has(#f-resort:checked) :global(.carte:not([data-categorie='Resort'])),
+  .page-projets:has(#f-urbain:checked) :global(.carte:not([data-categorie='Hôtel urbain'])),
+  .page-projets:has(#f-spa:checked) :global(.carte:not([data-categorie='Spa'])),
+  .page-projets:has(#f-restaurant:checked) :global(.carte:not([data-categorie='Restaurant'])),
   .page-projets:has(#f-patrimoine:checked) :global(.carte:not([data-categorie='Patrimoine'])) {
     display: none;
   }

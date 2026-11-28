@@ -1,6 +1,7 @@
 # Baptiste Sandoz Architecture (site fictif)
 
-Site vitrine d'une agence d'architecture parisienne **imaginaire**, réalisé à titre de démonstration.
+Site vitrine d'une agence d'architecture parisienne **imaginaire**, spécialisée dans l'hôtellerie de luxe (palaces,
+resorts, spas, restaurants), réalisé à titre de démonstration. Adresse prévue : `architecte.demo.bsandoz.fr`.
 
 > **Avertissement.** Baptiste Sandoz est développeur web, pas architecte. L'agence, les projets, les chiffres, les
 > distinctions, l'équipe, l'adresse et les coordonnées sont inventés. En France, le titre d'architecte est protégé
@@ -10,7 +11,8 @@ Site vitrine d'une agence d'architecture parisienne **imaginaire**, réalisé à
 ## Pages
 
 - Accueil : ouverture, manifeste, projets choisis, citation, expertises, démarche, contact
-- Projets : 8 projets fictifs, filtrés par catégorie, et une page par projet (fiche, récit, galerie, projet suivant)
+- Projets : 8 hôtels et lieux d'accueil fictifs, filtrés par catégorie (palace, resort, hôtel urbain, spa,
+  restaurant, patrimoine), et une page par projet (fiche, récit, galerie, projet suivant)
 - Agence : parcours, valeurs, équipe (initiales, sans photo), distinctions fictives
 - Expertises : quatre domaines et la démarche en cinq temps
 - Contact : formulaire validé par le navigateur, qui n'envoie rien
@@ -42,5 +44,6 @@ npm run preview   # aperçu local du site construit
 ## Photos
 
 Photographies de [Wikimedia Commons](https://commons.wikimedia.org) sous licences libres (CC0, CC BY, CC BY-SA),
-choisies pour leur ambiance : elles ne représentent pas les projets décrits. Auteurs, licences et sources :
+choisies pour leur ambiance : elles ne représentent pas les projets décrits. Certaines montrent de vrais hôtels, sans
+aucun lien avec cette agence imaginaire. Auteurs, licences et sources :
 `src/data/credits.json` et page « Crédits photos » du site.
