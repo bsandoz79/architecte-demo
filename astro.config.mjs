@@ -4,7 +4,7 @@ import { defineConfig } from 'astro/config';
 // Site statique : pages HTML générées à la construction, images optimisées (AVIF / WebP) par Astro.
 export default defineConfig({
   // Adresse d'exemple : le site est fictif et n'a pas de domaine.
-  site: 'https://architecte-demo.example.com',
+  site: 'https://architecte.demo.bsandoz.fr',
   trailingSlash: 'ignore',
   prefetch: { prefetchAll: true, defaultStrategy: 'viewport' },
   // Politique de sécurité des contenus générée avec les empreintes des scripts et styles du site.

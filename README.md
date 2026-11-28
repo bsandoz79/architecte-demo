@@ -47,3 +47,10 @@ Photographies de [Wikimedia Commons](https://commons.wikimedia.org) sous licence
 choisies pour leur ambiance : elles ne représentent pas les projets décrits. Certaines montrent de vrais hôtels, sans
 aucun lien avec cette agence imaginaire. Auteurs, licences et sources :
 `src/data/credits.json` et page « Crédits photos » du site.
+
+## Mise en ligne
+
+À chaque push sur `main`, GitHub Actions (`.github/workflows/deploiement.yml`) vérifie les types, construit le site et
+envoie `dist/` sur o2switch en FTPS (certificat vérifié). Secrets du dépôt : `FTP_SERVER` (nom du serveur o2switch),
+`FTP_USERNAME`, `FTP_PASSWORD` et `FTP_SERVER_DIR` (dossier du sous-domaine, terminé par `/`). Sans ces secrets,
+l'envoi est ignoré et seule la construction tourne.

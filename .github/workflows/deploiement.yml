@@ -1,0 +1,69 @@
+# Construction du site à chaque push et pull request ; envoi sur o2switch (FTPS) quand main est poussée, ou à la demande.
+# Secrets à créer dans GitHub (Settings → Secrets and variables → Actions) : FTP_SERVER (nom du serveur o2switch,
+# couvert par le certificat, ex. muguet.o2switch.net), FTP_USERNAME, FTP_PASSWORD, FTP_SERVER_DIR
+# (dossier du sous-domaine relatif au compte FTP, terminé par /, ex. architecte.demo.bsandoz.fr/).
+name: Construction et déploiement
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: deploiement-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  site:
+    name: Site (architecte.demo.bsandoz.fr)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - name: Vérification des types et construction
+        run: npm run build
+
+      - name: Vérifier la configuration FTP
+        id: config
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ secrets.FTP_SERVER_DIR }}
+        run: |
+          manquants=""
+          [ -n "$FTP_SERVER" ] || manquants="$manquants FTP_SERVER"
+          [ -n "$FTP_USERNAME" ] || manquants="$manquants FTP_USERNAME"
+          [ -n "$FTP_PASSWORD" ] || manquants="$manquants FTP_PASSWORD"
+          [ -n "$FTP_DIR" ] || manquants="$manquants FTP_SERVER_DIR"
+          if [ -n "$manquants" ]; then
+            echo "::warning title=Déploiement non configuré::Secrets manquants :$manquants. Envoi ignoré."
+            echo "pret=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "pret=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Envoi FTPS
+        if: steps.config.outputs.pret == 'true'
+        # lftp en FTPS, certificat vérifié (chaîne Let's Encrypt reconstituée), TLS 1.2 pour le canal de données.
+        # Fichiers sauf pages HTML d'abord, puis les pages : une page ne pointe jamais vers un fichier pas encore envoyé.
+        env:
+          FTP_SERVER: ${{ secrets.FTP_SERVER }}
+          FTP_USERNAME: ${{ secrets.FTP_USERNAME }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ secrets.FTP_SERVER_DIR }}
+        run: |
+          sudo apt-get update -qq > /dev/null && sudo apt-get install -y -qq lftp > /dev/null
+          sh .github/chaine-ftps.sh "$FTP_SERVER" "$RUNNER_TEMP/chaine-ftps.pem"
+          lftp -u "$FTP_USERNAME,$FTP_PASSWORD" "$FTP_SERVER" -e "
+            set ssl:ca-file $RUNNER_TEMP/chaine-ftps.pem; set ssl:priority NORMAL:-VERS-TLS1.3; set ftp:ssl-force true; set ftp:ssl-protect-data true;
+            set net:max-retries 3; set net:reconnect-interval-base 5; set net:timeout 30;
+            mirror --reverse --no-perms --parallel=4 --verbose=1 --exclude-glob *.html dist/ $FTP_DIR;
+            mirror --reverse --no-perms --parallel=4 --verbose=1 dist/ $FTP_DIR;
+            bye"
